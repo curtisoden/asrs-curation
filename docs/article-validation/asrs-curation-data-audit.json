@@ -1,0 +1,182 @@
+{
+  "schema": "asrs-curation-article-audit-v1",
+  "paper_sha256": "8baabb51e354892db2d1db17bc34c7d27297c1be2b04462d218138e324cc0523",
+  "dataset_id": "asrs-narratives-2026-12-08-v1",
+  "archive_sha256": "167477ce063542e9cd0bde3d23cd2f158a67adf58caacaffa764d6df71d36b76",
+  "corpus_manifest_sha256": "96e5a7b022375a69b4fdcc89e709c8a40eaabfd40062d2fcf9457f4f1e71cea1",
+  "table_count": 4,
+  "abstract_words": 206,
+  "reference_count": 10,
+  "numeric_table_claims_checked": 33,
+  "usage_example_included_records": 14226,
+  "manuscript_internal_project_markers": false,
+  "code_and_released_data_changed": false,
+  "runtime_tests_rerun": false,
+  "model_or_live_ASRS_calls": 0,
+  "additional_descriptive_statistics": {
+    "dataset_id": "asrs-narratives-2026-12-08-v1",
+    "archive_sha256": "167477ce063542e9cd0bde3d23cd2f158a67adf58caacaffa764d6df71d36b76",
+    "corpus_manifest_sha256": "96e5a7b022375a69b4fdcc89e709c8a40eaabfd40062d2fcf9457f4f1e71cea1",
+    "core_statistics": {
+      "manifest_sha256": "96e5a7b022375a69b4fdcc89e709c8a40eaabfd40062d2fcf9457f4f1e71cea1",
+      "flow": {
+        "source_rows": 14247,
+        "included": 14226,
+        "excluded": 21,
+        "rows_without_acn": 4,
+        "source_records_with_acn": 14243
+      },
+      "exclusion_reason_counts": {
+        "INCIDENT_MONTH_BEFORE_LOWER_BOUND": 5,
+        "MISSING_ACN": 4,
+        "MISSING_CODING_FIELDS": 12
+      },
+      "included_incident_month_counts": {
+        "202404": 499,
+        "202405": 522,
+        "202406": 503,
+        "202407": 470,
+        "202408": 493,
+        "202409": 389,
+        "202410": 443,
+        "202411": 390,
+        "202412": 422,
+        "202501": 437,
+        "202502": 487,
+        "202503": 545,
+        "202504": 562,
+        "202505": 515,
+        "202506": 540,
+        "202507": 508,
+        "202508": 553,
+        "202509": 539,
+        "202510": 540,
+        "202511": 426,
+        "202512": 476,
+        "202601": 482,
+        "202602": 472,
+        "202603": 528,
+        "202604": 521,
+        "202605": 488,
+        "202606": 499,
+        "202607": 578,
+        "202608": 341,
+        "202609": 58
+      },
+      "narratives_per_record": {
+        "1": 11225,
+        "2": 3001
+      },
+      "canonical_characters_per_record": {
+        "count": 14226,
+        "minimum": 29,
+        "maximum": 21362,
+        "mean": 1646.1170392239562,
+        "median": 1204.0
+      },
+      "redaction": {
+        "replacement_tokens": 19405,
+        "records_with_replacements": 7336
+      }
+    },
+    "included_coding_availability": {
+      "aircraft_1_flight_phase": {
+        "present": 13904,
+        "blank": 322
+      },
+      "anomaly": {
+        "present": 14226
+      },
+      "contributing_factors": {
+        "present": 14226
+      },
+      "person_1_function": {
+        "present": 14106,
+        "blank": 120
+      },
+      "primary_problem": {
+        "present": 14226
+      },
+      "result": {
+        "present": 13662,
+        "blank": 564
+      }
+    },
+    "excluded_missing_coding_by_field": {
+      "primary_problem": 12
+    },
+    "excluded_missing_coding_patterns": {
+      "primary_problem": 12
+    },
+    "included_by_incident_year": {
+      "2024": 4131,
+      "2025": 6128,
+      "2026": 3967
+    },
+    "derived": {
+      "included_fraction_of_source_records": 0.9988064312293758,
+      "two_narrative_fraction": 0.21095177843385352,
+      "redaction_record_fraction": 0.5156755236890201,
+      "total_narrative_units": 17227,
+      "date_admitted_source_records": 14238
+    },
+    "method": "Descriptive counts from verified immutable outputs; twelve excluded rows inspected with released normalization rules; no live ASRS/model calls or dataset changes"
+  },
+  "sources": [
+    {
+      "key": "Bender & Friedman, 2018",
+      "primary_url": "https://aclanthology.org/Q18-1041/",
+      "doi": "10.1162/tacl_a_00041"
+    },
+    {
+      "key": "Gebru et al., 2021",
+      "primary_url": "https://arxiv.org/abs/1803.09010v8",
+      "doi": "10.1145/3458723",
+      "publisher_metadata": "https://api.crossref.org/works/10.1145/3458723"
+    },
+    {
+      "key": "Michener, 2015",
+      "primary_url": "https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1004525",
+      "doi": "10.1371/journal.pcbi.1004525"
+    },
+    {
+      "key": "NASA, 2024a",
+      "primary_url": "https://asrs.arc.nasa.gov/docs/dbol/ASRS_Abbreviations.pdf",
+      "verified_revision": "May 2024"
+    },
+    {
+      "key": "NASA, 2024b",
+      "primary_url": "https://asrs.arc.nasa.gov/docs/dbol/ASRS_CodingTaxonomy.pdf",
+      "verified_revision": "April 2024"
+    },
+    {
+      "key": "NASA, n.d.-a",
+      "primary_url": "https://asrs.arc.nasa.gov/search/dbol/aboutdata.html"
+    },
+    {
+      "key": "NASA, n.d.-b",
+      "primary_url": "https://asrs.arc.nasa.gov/search/database.html"
+    },
+    {
+      "key": "NASA, n.d.-c",
+      "primary_url": "https://asrs.arc.nasa.gov/overview/report.html"
+    },
+    {
+      "key": "Oden, 2026a",
+      "primary_url": "https://github.com/curtisoden/asrs-curation/releases/tag/v0.1.0"
+    },
+    {
+      "key": "Oden, 2026b",
+      "primary_url": "https://github.com/curtisoden/asrs-curation/releases/tag/data-2026-12-08-v1"
+    }
+  ],
+  "editorial_recheck": "Only the requested AI disclosure section added; removing it reproduces the prior manuscript exactly. Numeric, citation and loading-example evidence reused.",
+  "ai_disclosure": {
+    "author": "Curtis M. Oden",
+    "tool": "OpenAI Codex",
+    "paragraphs": 1,
+    "immediately_before_references": true,
+    "authorship_asserted": true,
+    "author_responsibility_retained": true
+  }
+}

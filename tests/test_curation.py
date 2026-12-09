@@ -156,4 +156,5 @@ def test_notebook_defaults_and_syntax():
     assert cells and all(cell["outputs"] == [] and cell["execution_count"] is None for cell in cells)
     source = "\n".join("".join(cell["source"]) for cell in cells)
     assert "RUN_CURATION = False" in source
+    assert "RUN_DOWNLOAD = False" in source and "download_asrs(" in source
     compile(source, "notebook", "exec")

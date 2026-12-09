@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "asrs-curation"
-version = "0.1.0.dev0"
+version = "0.1.0"
 description = "Reproducible source-only curation of official ASRS narrative exports"
 requires-python = ">=3.10"
 authors = [{name = "Curtis M. Oden"}]

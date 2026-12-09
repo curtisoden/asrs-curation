@@ -5,9 +5,10 @@ Reporting System (ASRS) Database Online CSV exports. The Python library, command
 line and notebook use the same curation function. Python 3.10 or later is
 required; the runtime uses the standard library.
 
-This development edition defines a reviewable source-processing workflow. Its
-profile and output manifests identify development candidates. A fixed dataset
-release, article and distribution terms will receive their own version records.
+Version 0.1.0 provides browser-free acquisition and source curation. Curation
+profiles and output manifests identify development candidates until a dataset
+profile is frozen. Dataset, article and distribution versions are recorded
+separately from the software release.
 
 ## Start with your export
 
@@ -20,6 +21,45 @@ python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install .
 ```
+
+## Download official source data
+
+Use an explicit inclusive incident-month window and a new output directory:
+
+```python
+from asrs_curation import download_asrs
+
+acquisition = download_asrs("2024-04", "2024-04", "data/april-2024")
+print(acquisition["source"]["source_records"])
+```
+
+The equivalent CLI is:
+
+```zsh
+asrs-curation download --start 2024-04 --end 2024-04 --output data/april-2024
+```
+
+The function saves the unchanged official `source.csv`, official `criteria.txt`
+and `manifest.json` containing query bounds, request/response times, counts,
+software identity and SHA-256 values. It maintains the public query session in
+memory. No browser, driver, JavaScript runtime, API key or GUI interaction is
+required. This is the published acquisition function; the earlier Selenium
+workflow is deprecated.
+
+Each call covers one window. More than 5,000 results raises
+`AcquisitionError("EXPORT_LIMIT_EXCEEDED")` before requesting a CSV. Choose
+smaller consecutive windows, preserve their manifests, and list their files in
+your intended curation order. Existing output directories are refused. Access,
+form, count or source-format failures return reason-coded exceptions; there is
+no automatic browser fallback or silent retry. The default timeout is 30 seconds
+per request. The live website's forms remain an external dependency.
+
+Acquisition preserves what NASA exports. The curation profile subsequently
+checks exported months and source availability. Study execution loads the fixed
+curated corpus; it does not requery NASA on every run. See
+[acquisition details](docs/acquisition.md) for provenance and migration.
+
+## Curate your preserved exports
 
 Copy [the profile example](examples/profile.json) and replace its source path,
 SHA-256, inclusive incident-month bounds and profile ID. Obtain the hash with
@@ -34,7 +74,7 @@ asrs-curation verify output/corpus-candidate
 
 For a notebook, install Jupyter in your research environment and open
 [Prepare_ASRS_Corpus.ipynb](notebooks/Prepare_ASRS_Corpus.ipynb).
-Its execution switch starts off. The notebook displays counts and hashes;
+Its acquisition and curation execution switches start off. The notebook displays counts and hashes;
 narratives and analyst fields remain in the output files.
 
 ## Use narrative records in Python

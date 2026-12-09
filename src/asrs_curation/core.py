@@ -161,7 +161,7 @@ def curate(profile_path, output_dir, *, source_root=None):
         manifest = {
             "schema": "asrs-curation-corpus-v1", "status": "development-candidate",
             "profile": profile, "profile_file_sha256": digest(profile_bytes),
-            "implementation": {"version": "0.1.0.dev0",
+            "implementation": {"version": "0.1.0",
                                "core_sha256": file_hash(Path(__file__))},
             "outputs": {name: file_hash(stage / name) for name in OUTPUTS},
             **summary,

@@ -5,12 +5,17 @@ import csv
 import json
 import sys
 
-from .core import CurationError, curate, verify
+from . import CurationError, curate, download_asrs, verify
 
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     modes = parser.add_subparsers(dest="operation", required=True)
+    download = modes.add_parser("download", help="Acquire one official incident-month window by HTTP")
+    download.add_argument("--start", required=True, metavar="YYYY-MM")
+    download.add_argument("--end", required=True, metavar="YYYY-MM")
+    download.add_argument("--output", required=True)
+    download.add_argument("--timeout", type=float, default=30)
     build = modes.add_parser("curate", help="Create a local development candidate")
     build.add_argument("--profile", required=True)
     build.add_argument("--output", required=True)
@@ -20,7 +25,10 @@ def main(argv=None):
     check.add_argument("--manifest-sha256")
     args = parser.parse_args(argv)
     try:
-        if args.operation == "curate":
+        if args.operation == "download":
+            manifest = download_asrs(args.start, args.end, args.output, timeout=args.timeout)
+            result = {"query": manifest["query"], "source_sha256": manifest["source"]["sha256"]}
+        elif args.operation == "curate":
             result = curate(args.profile, args.output, source_root=args.source_root)
             result = {key: result[key] for key in ("counts", "reason_counts")}
         else:

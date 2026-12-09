@@ -129,3 +129,9 @@ Use [the descriptive notebook](notebooks/Describe_Locked_ASRS_Artifact.ipynb) to
 and report its record flow, source coverage, narrative lengths and redactions.
 The notebook reads the published artifact and makes no NASA or model requests.
 Software and dataset releases have separate identities.
+
+## Curation article
+
+See [the ASRS curation and data article](papers/asrs-curation-data.md) for the
+source-frame rationale, processing decisions, corpus statistics, validation and
+reuse guidance, with APA references to the software, dataset and NASA sources.

@@ -9,8 +9,12 @@ Raw official exports and derived narrative/analyst files are excluded from the
 source repository. Dataset distribution will follow a documented review of the
 applicable ASRS terms, attribution requirements and release contents.
 
-The repository is https://github.com/curtisoden/asrs-curation. A software release,
-dataset version and curation article will each receive an accurate citation
-when that artifact is issued. No DOI, dataset release or publication date is
-assigned by the development package version. Retain the official source/query
-provenance when citing or adapting a later curated release.
+The repository is https://github.com/curtisoden/asrs-curation. Cite the software
+version you use separately from any dataset or article version. For version
+0.1.0, the APA software reference is:
+
+Oden, C. M. (2026). *ASRS Curation* (Version 0.1.0) [Computer software]. GitHub.
+https://github.com/curtisoden/asrs-curation
+
+Dataset and article citations receive their own identities when issued. Retain
+the official source/query provenance when citing or adapting a curated release.

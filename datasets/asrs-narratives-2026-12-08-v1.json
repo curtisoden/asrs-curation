@@ -1,0 +1,95 @@
+{
+  "schema": "asrs-dataset-release-descriptor-v1",
+  "dataset_id": "asrs-narratives-2026-12-08-v1",
+  "status": "locked",
+  "release_tag": "data-2026-12-08-v1",
+  "archive_file": "asrs-narratives-2026-12-08-v1.zip",
+  "url": "https://github.com/curtisoden/asrs-curation/releases/download/data-2026-12-08-v1/asrs-narratives-2026-12-08-v1.zip",
+  "archive_sha256": "167477ce063542e9cd0bde3d23cd2f158a67adf58caacaffa764d6df71d36b76",
+  "archive_bytes": 22040149,
+  "release_manifest_sha256": "92c9975fc47160a39cdd251ace8808b70de379aa5b94362bdf5c97502e461201",
+  "corpus_manifest_sha256": "96e5a7b022375a69b4fdcc89e709c8a40eaabfd40062d2fcf9457f4f1e71cea1",
+  "profile_sha256": "4083e9acf9a103c0caf27e87f8ebec2444cd08412f248841588a9fbba0559bdd",
+  "statistics": {
+    "manifest_sha256": "96e5a7b022375a69b4fdcc89e709c8a40eaabfd40062d2fcf9457f4f1e71cea1",
+    "flow": {
+      "source_rows": 14247,
+      "included": 14226,
+      "excluded": 21,
+      "rows_without_acn": 4,
+      "source_records_with_acn": 14243
+    },
+    "exclusion_reason_counts": {
+      "INCIDENT_MONTH_BEFORE_LOWER_BOUND": 5,
+      "MISSING_ACN": 4,
+      "MISSING_CODING_FIELDS": 12
+    },
+    "included_incident_month_counts": {
+      "202404": 499,
+      "202405": 522,
+      "202406": 503,
+      "202407": 470,
+      "202408": 493,
+      "202409": 389,
+      "202410": 443,
+      "202411": 390,
+      "202412": 422,
+      "202501": 437,
+      "202502": 487,
+      "202503": 545,
+      "202504": 562,
+      "202505": 515,
+      "202506": 540,
+      "202507": 508,
+      "202508": 553,
+      "202509": 539,
+      "202510": 540,
+      "202511": 426,
+      "202512": 476,
+      "202601": 482,
+      "202602": 472,
+      "202603": 528,
+      "202604": 521,
+      "202605": 488,
+      "202606": 499,
+      "202607": 578,
+      "202608": 341,
+      "202609": 58
+    },
+    "narratives_per_record": {
+      "1": 11225,
+      "2": 3001
+    },
+    "canonical_characters_per_record": {
+      "count": 14226,
+      "minimum": 29,
+      "maximum": 21362,
+      "mean": 1646.1170392239562,
+      "median": 1204.0
+    },
+    "redaction": {
+      "replacement_tokens": 19405,
+      "records_with_replacements": 7336
+    }
+  },
+  "source_files": [
+    {
+      "path": "sources/asrs-2024-04_2024-12.csv",
+      "sha256": "ee5b3b6d5fe413ea0b8bb3bee0cf03a036965460940cc10c03cb5f1c80f8eb3b"
+    },
+    {
+      "path": "sources/asrs-2025-01_2025-06.csv",
+      "sha256": "42b44b2eeedf6ec6091d809ec43a6b8ed25739f8466732e3782dbfda83eaf9df"
+    },
+    {
+      "path": "sources/asrs-2025-07_2025-12.csv",
+      "sha256": "eaf414f48dd901ba7fc0c741b87f4bf5d21eb088e08b957253c2f475ec59eaa1"
+    },
+    {
+      "path": "sources/ASRS_DBOnline.csv",
+      "sha256": "496b3c3c59b44e7164a27c9b42a6c9735586229cc1f035a1b0dc0f5ae8b742e7"
+    }
+  ],
+  "software_version": "0.1.0",
+  "archive_root": "asrs-narratives-2026-12-08-v1"
+}

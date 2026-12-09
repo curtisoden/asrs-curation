@@ -177,8 +177,8 @@ def _csv_metadata(raw, result_count):
             "blank_spacer_rows": len(rows) - 2 - len(acns), "columns": columns}
 
 
-def download_asrs(start_month, end_month, output_dir, *, timeout=30):
-    """Download one official incident-month window without a browser.
+def _download_window(start_month, end_month, output_dir, *, timeout=30):
+    """Acquire one leaf window; the public function manages automatic splits.
 
     Months are inclusive YYYY-MM strings. Returns the acquisition manifest;
     saves unchanged source.csv and criteria.txt plus manifest.json in a new
@@ -218,7 +218,9 @@ def download_asrs(start_month, end_month, output_dir, *, timeout=30):
         raise AcquisitionError("QUERY_RESULT_COUNT_UNAVAILABLE")
     count = int(count)
     if count > EXPORT_LIMIT:
-        raise AcquisitionError("EXPORT_LIMIT_EXCEEDED")
+        error = AcquisitionError("EXPORT_LIMIT_EXCEEDED")
+        error.reported_count, error.request_operations = count, session.receipts
+        raise error
     csv_link = _one([a["href"] for a in results.links if "ExportType=CSV" in a["href"]])
     raw = session.request(csv_link)
     if "text/csv" not in session.receipts[-1]["content_type"].lower():
@@ -256,3 +258,66 @@ def download_asrs(start_month, end_month, output_dir, *, timeout=30):
         if stage.exists():
             shutil.rmtree(stage)
     return manifest
+
+
+def download_asrs(start_month, end_month, output_dir, *, timeout=30):
+    """Acquire an inclusive YYYY-MM range, splitting oversized ranges automatically.
+
+    Returns a collection manifest with ordered `sources` suitable for a curation
+    profile. Original CSV/criteria and per-window manifests are preserved under
+    windows/0001, windows/0002, etc. Existing outputs are never replaced.
+    """
+    _parse_month(start_month)
+    _parse_month(end_month)
+    if start_month > end_month:
+        raise AcquisitionError("REVERSED_MONTH_BOUNDS")
+    output = Path(output_dir)
+    if output.exists():
+        raise AcquisitionError("OUTPUT_ALREADY_EXISTS")
+    output.parent.mkdir(parents=True, exist_ok=True)
+    stage = Path(tempfile.mkdtemp(prefix=".asrs-collection-", dir=output.parent))
+    windows, sources, splits = [], [], []
+    def ordinal(value):
+        year, month = map(int, value.split("-"))
+        return year * 12 + month - 1
+    def month_name(value):
+        year, month = divmod(value, 12)
+        return f"{year:04d}-{month+1:02d}"
+    def acquire(first, last):
+        relative = Path("windows") / f"{len(windows)+1:04d}"
+        begin, end = month_name(first), month_name(last)
+        try:
+            manifest = _download_window(begin, end, stage / relative, timeout=timeout)
+        except AcquisitionError as error:
+            if str(error) != "EXPORT_LIMIT_EXCEEDED":
+                raise
+            if first == last:
+                raise AcquisitionError("SINGLE_MONTH_EXPORT_LIMIT_EXCEEDED") from None
+            splits.append({"start_month": begin, "end_month": end,
+                           "reported_records": error.reported_count,
+                           "request_operations": error.request_operations})
+            midpoint = (first + last) // 2
+            acquire(first, midpoint)
+            acquire(midpoint + 1, last)
+            return
+        source = manifest["source"]
+        sources.append({"path": (relative / "source.csv").as_posix(),
+                        "sha256": source["sha256"], "bytes": source["bytes"],
+                        "source_records": source["source_records"]})
+        windows.append({"directory": relative.as_posix(), "query": manifest["query"],
+                        "manifest_sha256": digest((stage / relative / "manifest.json").read_bytes())})
+    try:
+        acquire(ordinal(start_month), ordinal(end_month))
+        result = {"schema": "asrs-acquisition-collection-v1", "software_version": "0.1.0",
+                  "query": {"basis": "Date of Incident", "start_month": start_month, "end_month": end_month},
+                  "sources": sources, "windows": windows, "split_queries": splits,
+                  "source": {"source_records": sum(s["source_records"] for s in sources)},
+                  "session_state_persisted": False, "browser_required": False}
+        (stage / "manifest.json").write_bytes(encoded(result))
+        if output.exists():
+            raise AcquisitionError("OUTPUT_ALREADY_EXISTS")
+        stage.rename(output)
+        return result
+    finally:
+        if stage.exists():
+            shutil.rmtree(stage)

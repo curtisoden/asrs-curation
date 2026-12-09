@@ -124,7 +124,7 @@ def month(value):
 
 def validate_profile(profile):
     if (profile.get("schema") != "asrs-curation-profile-v1" or
-            profile.get("status") != "development-candidate" or
+            profile.get("status") not in ("development-candidate", "frozen") or
             profile.get("duplicate_policy") != "first-in-declared-order" or
             profile.get("transform") != TRANSFORM):
         raise CurationError("UNSUPPORTED_PROFILE")
@@ -159,7 +159,7 @@ def curate(profile_path, output_dir, *, source_root=None):
     try:
         summary = _construct(profile, root, stage)
         manifest = {
-            "schema": "asrs-curation-corpus-v1", "status": "development-candidate",
+            "schema": "asrs-curation-corpus-v1", "status": profile["status"],
             "profile": profile, "profile_file_sha256": digest(profile_bytes),
             "implementation": {"version": "0.1.0",
                                "core_sha256": file_hash(Path(__file__))},

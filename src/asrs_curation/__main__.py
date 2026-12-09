@@ -11,7 +11,7 @@ from . import CurationError, curate, download_asrs, verify
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     modes = parser.add_subparsers(dest="operation", required=True)
-    download = modes.add_parser("download", help="Acquire one official incident-month window by HTTP")
+    download = modes.add_parser("download", help="Acquire a date range by HTTP with automatic window splitting")
     download.add_argument("--start", required=True, metavar="YYYY-MM")
     download.add_argument("--end", required=True, metavar="YYYY-MM")
     download.add_argument("--output", required=True)
@@ -27,7 +27,7 @@ def main(argv=None):
     try:
         if args.operation == "download":
             manifest = download_asrs(args.start, args.end, args.output, timeout=args.timeout)
-            result = {"query": manifest["query"], "source_sha256": manifest["source"]["sha256"]}
+            result = {"query": manifest["query"], "source_records": manifest["source"]["source_records"], "source_files": len(manifest["sources"])}
         elif args.operation == "curate":
             result = curate(args.profile, args.output, source_root=args.source_root)
             result = {key: result[key] for key in ("counts", "reason_counts")}

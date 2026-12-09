@@ -1,4 +1,7 @@
 include RIGHTS.md
+include PROVENANCE.json
+include CITATION.cff
+recursive-include datasets *.json
 recursive-include docs *.md
 recursive-include examples *.json
 recursive-include notebooks *.ipynb

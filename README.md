@@ -39,20 +39,18 @@ The equivalent CLI is:
 asrs-curation download --start 2024-04 --end 2024-04 --output data/april-2024
 ```
 
-The function saves the unchanged official `source.csv`, official `criteria.txt`
-and `manifest.json` containing query bounds, request/response times, counts,
-software identity and SHA-256 values. It maintains the public query session in
-memory. No browser, driver, JavaScript runtime, API key or GUI interaction is
-required. This is the published acquisition function; the earlier Selenium
-workflow is deprecated.
+The function downloads the requested range automatically. If a query exceeds
+NASA's 5,000-record limit, it divides the range into smaller consecutive month
+windows and repeats until each export fits. Windows are preserved in chronological
+order with original CSV, criteria and provenance manifests. The root manifest's
+`sources` list supplies ordered paths and hashes for subsequent curation.
 
-Each call covers one window. More than 5,000 results raises
-`AcquisitionError("EXPORT_LIMIT_EXCEEDED")` before requesting a CSV. Choose
-smaller consecutive windows, preserve their manifests, and list their files in
-your intended curation order. Existing output directories are refused. Access,
-form, count or source-format failures return reason-coded exceptions; there is
-no automatic browser fallback or silent retry. The default timeout is 30 seconds
-per request. The live website's forms remain an external dependency.
+No browser, driver, JavaScript runtime, API key or GUI interaction is required.
+This is the published acquisition function; the earlier Selenium workflow is
+deprecated. Existing output directories are refused. A single month that exceeds
+the service ceiling returns `SINGLE_MONTH_EXPORT_LIMIT_EXCEEDED`; the client
+does not introduce a different topic/record filter. Access and source-format
+failures remain reason-coded. Timeout defaults to 30 seconds per request.
 
 Acquisition preserves what NASA exports. The curation profile subsequently
 checks exported months and source availability. Study execution loads the fixed
@@ -123,3 +121,11 @@ repository does not establish a public dataset distribution license.
 Install pytest in a development environment, then run `python -m pytest -q`.
 The tests use authored synthetic fixtures. Test dependencies and Jupyter are
 separate from the installed library's runtime requirements.
+
+## Locked dataset and descriptive example
+
+The fixed dataset release is described in [the release descriptor](datasets/asrs-narratives-2026-12-08-v1.json).
+Use [the descriptive notebook](notebooks/Describe_Locked_ASRS_Artifact.ipynb) to verify the release checksum
+and report its record flow, source coverage, narrative lengths and redactions.
+The notebook reads the published artifact and makes no NASA or model requests.
+Software and dataset releases have separate identities.

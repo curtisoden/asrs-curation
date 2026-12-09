@@ -18,3 +18,12 @@ https://github.com/curtisoden/asrs-curation
 
 Dataset and article citations receive their own identities when issued. Retain
 the official source/query provenance when citing or adapting a curated release.
+
+The separately versioned dataset is cited as:
+
+Oden, C. M. (2026). *ASRS narratives curated from the December 8, 2026 official export snapshot* (Version asrs-narratives-2026-12-08-v1) [Data set]. GitHub.
+https://github.com/curtisoden/asrs-curation/releases/tag/data-2026-12-08-v1
+
+The fixed dataset retains NASA ASRS source attribution, original exported bytes,
+curation profile and source-use context in its RIGHTS_AND_SOURCE.md. Repository
+access remains private; no blanket new license is assigned to NASA material.

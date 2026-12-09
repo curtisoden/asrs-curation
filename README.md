@@ -113,8 +113,9 @@ source rules are explained in the data contract. Model tasks, sampling and
 outcome analysis belong to the consuming research protocol.
 
 See [rights and citation](RIGHTS.md). Official exports and curated data are kept
-outside Git source history. A reader's access to this private development
-repository does not establish a public dataset distribution license.
+outside Git source history. The repository, article and versioned releases are
+publicly accessible.
+Source attribution and existing rights are documented separately in RIGHTS.md.
 
 ## Development checks
 
@@ -135,3 +136,11 @@ Software and dataset releases have separate identities.
 See [the ASRS curation and data article](papers/asrs-curation-data.md) for the
 source-frame rationale, processing decisions, corpus statistics, validation and
 reuse guidance, with APA references to the software, dataset and NASA sources.
+
+## Public access
+
+The [curation article](papers/asrs-curation-data.md), software and fixed dataset
+are publicly accessible through this repository and its releases. The fixed
+release bytes and checksums are unchanged. Private-access wording preserved in
+initial release assets describes their original distribution context; see
+[the current access and rights notice](RIGHTS.md).

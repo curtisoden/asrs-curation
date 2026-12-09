@@ -1,6 +1,6 @@
 {
   "schema": "asrs-curation-article-audit-v1",
-  "paper_sha256": "3cf48fbcbfd8fc1536eaefe61f43785283d7d338324c331d93d79b7f95dac72f",
+  "paper_sha256": "f2c6d4e3dd9e8c6710b707da823bc4d9b1b8f282b2d77ac29882f96947d92293",
   "dataset_id": "asrs-narratives-2026-12-08-v1",
   "archive_sha256": "167477ce063542e9cd0bde3d23cd2f158a67adf58caacaffa764d6df71d36b76",
   "corpus_manifest_sha256": "96e5a7b022375a69b4fdcc89e709c8a40eaabfd40062d2fcf9457f4f1e71cea1",
@@ -120,7 +120,7 @@
       "total_narrative_units": 17227,
       "date_admitted_source_records": 14238
     },
-    "method": "Descriptive count from verified immutable outputs; twelve excluded rows inspected using released normalization rules; no source/model execution or dataset changes"
+    "method": "Descriptive counts from verified immutable outputs; twelve excluded rows inspected with released normalization rules; no live ASRS/model calls or dataset changes"
   },
   "sources": [
     {
@@ -169,5 +169,6 @@
       "key": "Oden, 2026b",
       "primary_url": "https://github.com/curtisoden/asrs-curation/releases/tag/data-2026-12-08-v1"
     }
-  ]
+  ],
+  "editorial_recheck": "Numeric tables, Python example and reference block unchanged; prior validation reused after paragraph-level citation placement refinement"
 }

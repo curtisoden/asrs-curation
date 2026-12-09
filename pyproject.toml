@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "asrs-curation"
+version = "0.1.0.dev0"
+description = "Reproducible source-only curation of official ASRS narrative exports"
+requires-python = ">=3.10"
+authors = [{name = "Curtis M. Oden"}]
+dependencies = []
+readme = "README.md"
+
+[project.scripts]
+asrs-curation = "asrs_curation.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

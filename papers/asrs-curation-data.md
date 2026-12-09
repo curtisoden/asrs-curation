@@ -193,6 +193,10 @@ The software and fixed dataset are separately versioned GitHub releases, with AP
 
 A change to source membership, canonicalization, or profile settings calls for a new dataset identity. Documentation or application software can evolve while an existing artifact retains its bytes and checksums. This version separation gives researchers an inspectable basis for reuse, consistent with documentation approaches that connect dataset composition, preparation, and intended application (Gebru et al., 2021). The released artifact and its preparation instrument provide that basis for subsequent narrative research.
 
+## AI Assistance and Authorship Disclosure
+
+I, Curtis M. Oden, assert authorship of this report and retain responsibility for its research decisions, accuracy, source attribution, and conclusions. I used OpenAI Codex to assist with drafting, organization, editing, source discovery, and preparation of supporting code and deterministic validation scripts. The reported dataset statistics were produced through documented computations against the locked ASRS artifact. I directed the work and retain final editorial authority over the content and its interpretation.
+
 ## References
 
 Bender, E. M., & Friedman, B. (2018). Data statements for natural language processing: Toward mitigating system bias and enabling better science. *Transactions of the Association for Computational Linguistics, 6*, 587–604. https://doi.org/10.1162/tacl_a_00041

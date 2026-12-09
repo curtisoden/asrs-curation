@@ -1,6 +1,6 @@
 {
   "schema": "asrs-curation-article-audit-v1",
-  "paper_sha256": "f2c6d4e3dd9e8c6710b707da823bc4d9b1b8f282b2d77ac29882f96947d92293",
+  "paper_sha256": "8baabb51e354892db2d1db17bc34c7d27297c1be2b04462d218138e324cc0523",
   "dataset_id": "asrs-narratives-2026-12-08-v1",
   "archive_sha256": "167477ce063542e9cd0bde3d23cd2f158a67adf58caacaffa764d6df71d36b76",
   "corpus_manifest_sha256": "96e5a7b022375a69b4fdcc89e709c8a40eaabfd40062d2fcf9457f4f1e71cea1",
@@ -170,5 +170,13 @@
       "primary_url": "https://github.com/curtisoden/asrs-curation/releases/tag/data-2026-12-08-v1"
     }
   ],
-  "editorial_recheck": "Numeric tables, Python example and reference block unchanged; prior validation reused after paragraph-level citation placement refinement"
+  "editorial_recheck": "Only the requested AI disclosure section added; removing it reproduces the prior manuscript exactly. Numeric, citation and loading-example evidence reused.",
+  "ai_disclosure": {
+    "author": "Curtis M. Oden",
+    "tool": "OpenAI Codex",
+    "paragraphs": 1,
+    "immediately_before_references": true,
+    "authorship_asserted": true,
+    "author_responsibility_retained": true
+  }
 }

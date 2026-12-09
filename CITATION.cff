@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: Cite this software version separately from the fixed ASRS dataset.
+type: software
+title: ASRS Curation
+version: 0.1.0
+authors:
+  - family-names: Oden
+    given-names: Curtis M.
+repository-code: https://github.com/curtisoden/asrs-curation
+url: https://github.com/curtisoden/asrs-curation/releases/tag/v0.1.0

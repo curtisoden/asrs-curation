@@ -74,13 +74,13 @@ def test_complete_download_and_no_session_state_persistence(tmp_path, monkeypatc
     assert payloads[2]['dynamic-run.x'] == ['1']
     assert payloads[3]['__EVENTTARGET'] == ['criteria-event']
     assert all(p['__VIEWSTATE'] == ['fixture-state'] for p in payloads)
-    assert manifest['query']['reported_records'] == manifest['source']['source_records'] == 1
-    assert (output / 'source.csv').read_bytes() == responses[6][0]
-    assert (output / 'criteria.txt').read_bytes() == responses[7][0]
-    assert {p.name for p in output.iterdir()} == {'source.csv', 'criteria.txt', 'manifest.json'}
+    assert manifest['source']['source_records'] == 1
+    assert (output / 'windows/0001/source.csv').read_bytes() == responses[6][0]
+    assert (output / 'windows/0001/criteria.txt').read_bytes() == responses[7][0]
+    assert {p.name for p in output.iterdir()} == {'windows', 'manifest.json'}
     assert 'fixture-state' not in (output / 'manifest.json').read_text()
     assert manifest['session_state_persisted'] is False and manifest['browser_required'] is False
-    assert all(r['status'] == 200 and r['request_started_utc'] <= r['response_finished_utc'] for r in manifest['request_operations'])
+    assert all(r['status'] == 200 and r['request_started_utc'] <= r['response_finished_utc'] for r in json.loads((output / 'windows/0001/manifest.json').read_text())['request_operations'])
 
 
 def test_export_limit_stops_before_export(tmp_path, monkeypatch):
@@ -128,7 +128,7 @@ def test_download_cli_calls_same_api(tmp_path, monkeypatch, capsys):
     from asrs_curation.__main__ import main
     install(monkeypatch, fixtures())
     assert main(['download', '--start', '2024-04', '--end', '2024-04', '--output', str(tmp_path / 'cli')]) == 0
-    assert json.loads(capsys.readouterr().out)['query']['reported_records'] == 1
+    assert json.loads(capsys.readouterr().out)['source_records'] == 1
 
 
 def test_unexpected_redirect_host_is_rejected():

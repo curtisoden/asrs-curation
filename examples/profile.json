@@ -1,0 +1,15 @@
+{
+  "schema": "asrs-curation-profile-v1",
+  "profile_id": "my-asrs-candidate",
+  "status": "development-candidate",
+  "lower_month": "202404",
+  "upper_month": "202612",
+  "transform": "asrs-redaction-v1",
+  "duplicate_policy": "first-in-declared-order",
+  "inputs": [
+    {
+      "path": "your-export.csv",
+      "sha256": "REPLACE_WITH_THE_64_CHARACTER_SHA256_OF_YOUR_PRESERVED_EXPORT"
+    }
+  ]
+}

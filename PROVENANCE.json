@@ -1,0 +1,17 @@
+{
+  "schema": "asrs-curation-extraction-v1",
+  "status": "development-candidate",
+  "source_owner": "curtisoden/st-asrs",
+  "source_commit": "e7b7a69a2313fc13263bec913efbc0f690a174ab",
+  "source_blobs": {
+    "src/asrs_study/source.py": "9e81568cfd5679457b12a3f6d8054c28da564cab",
+    "src/asrs_study/redaction.py": "96b4bc39a34c6c9b896209674b70237c319123e0",
+    "src/asrs_study/eligibility.py": "3338d192e91bd05a03f2d190dc7044ed0ad16cb3",
+    "src/asrs_study/record.py": "78810b06a6daba73a4dd6acb600728d237f81141"
+  },
+  "preserved_behavior": ["paired headers", "narrative redaction and edge trimming", "coding cleanup and statuses", "ordered structural admission reasons"],
+  "added_interfaces": ["explicit hashed input order", "exported incident-month bounds", "complete row audit", "separate analyst sidecar", "deterministic corpus manifest", "verified narrative-only loader", "CLI and notebook"],
+  "profile_frozen": false,
+  "dataset_released": false,
+  "study_consumer_cutover": false
+}

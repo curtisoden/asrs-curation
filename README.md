@@ -116,6 +116,9 @@ See [rights and citation](RIGHTS.md). Official exports and curated data are kept
 outside Git source history. The repository, article and versioned releases are
 publicly accessible.
 Source attribution and existing rights are documented separately in RIGHTS.md.
+Authored software is available under MIT; NASA ASRS source exports are
+public-domain U.S. federal publications. Dataset/release materials are available
+under CC BY 4.0 as described in RIGHTS.md and LICENSE-DATA.
 
 ## Development checks
 
@@ -136,6 +139,8 @@ Software and dataset releases have separate identities.
 See [the ASRS curation and data article](papers/asrs-curation-data.md) for the
 source-frame rationale, processing decisions, corpus statistics, validation and
 reuse guidance, with APA references to the software, dataset and NASA sources.
+The aviation-human-factors and computational context used to position the
+resource is integrated into the curation article.
 
 ## Public access
 

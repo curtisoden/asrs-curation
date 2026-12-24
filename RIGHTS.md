@@ -1,13 +1,27 @@
 # Rights and citation
 
-ASRS Curation is authored by Curtis M. Oden. Software licensing, manuscript
-licensing and NASA source-data distribution terms are separate records. The
-authored materials retain their existing rights records; making the
-repository public adds no new software, manuscript or source-data license.
+ASRS Curation is authored by Curtis M. Oden. Software and manuscript licensing
+are separate from the NASA ASRS source exports.
 
-Original official exports and derived narrative/analyst files are distributed
-in the fixed dataset release assets, with source attribution and the recorded
-curation profile. Dataset payloads remain outside Git source history.
+The official ASRS exports are U.S. federal government publications and are
+treated as public-domain source material under U.S. copyright law. Original
+exports and derived narrative/analyst files are distributed in fixed dataset
+release assets, with NASA ASRS attribution and the recorded curation profile.
+Dataset payloads remain outside Git source history.
+
+The curated release, including authored curation selections, transformations,
+metadata, and documentation, is made available under the Creative Commons
+Attribution 4.0 International License (CC BY 4.0). Attribution should identify
+NASA ASRS for the source and Curtis M. Oden for the authored curation/release,
+as specified in the dataset citation guidance:
+https://creativecommons.org/licenses/by/4.0/
+
+Authored software is made available under the MIT License, subject to the
+repository's LICENSE-SOFTWARE notice.
+Authored articles and prose documentation are made available under CC BY 4.0,
+subject to LICENSE-ARTICLE.
+A license for one object in this repository does not automatically apply to
+NASA ASRS source exports or to unrelated third-party materials.
 
 The repository is https://github.com/curtisoden/asrs-curation. Cite the software
 version you use separately from any dataset or article version. For version
@@ -26,8 +40,7 @@ https://github.com/curtisoden/asrs-curation/releases/tag/data-2026-12-08-v1
 
 The fixed dataset retains NASA ASRS source attribution, original exported bytes,
 curation profile and source-use context in its RIGHTS_AND_SOURCE.md. The
-repository and releases are publicly accessible; the original NASA source
-attribution and separate rights records remain in place.
+repository and releases are publicly accessible.
 
 ## Historical release notices
 
